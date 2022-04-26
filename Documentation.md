@@ -587,7 +587,7 @@ React pages are all JSX pages which look similar to HTML but have the full power
 
 ### FileUpload.jsx
 
-This page creates a File Uploads table as the name predicts. 
+This page creates a File Uploads table as the name predicts. It is not currently functional nor is it included in the visible pages. If a future developer would like to implement this page, the skeleton should be helpful.
 
 #### `SearchTable()`
 
@@ -731,34 +731,44 @@ API:
 
 ### New Experiment.jsx
 
+This page allows the user to create and submit a new experiment.
+
+#### Steps
+
+```JS
+const steps = ['Description', 'Settings', 'Review'];
+
+function getStepContent(step, handleChange, state, handleUpload, fileState) {
+  switch (step) {
+    case 0:
+      return <JobName handleChange={handleChange} state={state}/>;
+    case 1:
+      return <PDBSettings handleChange={handleChange} state={state} handleUpload={handleUpload} fileState = {fileState}/>;
+    case 2:
+      return <Review settings={state}/>;
+    default:
+      throw new Error('Unknown step');
+  }
+}
+```
+These steps are the three sections of information that need to be filled out: Submission Description
+
+#### submitExperiment()
+
+This asynchronous function takes one parameter (`info`). It constructs the actual experiment and submits the input through the Airavata API and to the correct compute resources.
 
 ### Past Experiments.jsx
 
+This page allows users to view the experiments they have run in the past. It is mostly static information, but loads the experiments though the asyncronous `loadExperiments()` function. 
 
-### PDBSettings.jsx
+#### loadExperiments()
 
+```JS
+const data = await window.AiravataAPI.services.ExperimentSearchService.list({
+    limit: 10,
+    [window.AiravataAPI.models.ExperimentSearchFields.USER_NAME.name]:
+        window.AiravataAPI.session.Session.username });
+return data;
+```
 
-### Review.jsx
-
-
-### Workspace.jsx, Workspace.css
-
-
-## Components
-
-### BasicMenu.jsx
-
-
-### Button.jsx, Button.css
-
-
-### FileExplorer.jsx
-
-
-### InputSlider.jsx
-
-
-### Navigation.jsx
-
-
-### ProjectMenu.jsx
+Queries the stored experiments associated with the username of the user
