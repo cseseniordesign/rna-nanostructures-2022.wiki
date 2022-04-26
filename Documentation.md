@@ -163,9 +163,25 @@ If you are applying a risky change, be sure to save the previous code.
 
 #### Documentation Page
 
+**Purpose**: The purpose of the documentation page is to provide users with any open-source information regarding the project. This could be repositories, access to the console app, or information on how to use the application.
 
+##### CSS
+
+To Edit CSS, see the __Edit CSS__ section above. The CSS for the documentation page is under the CSS Comment `--- Documentation Page ---` and contains two classes currently: `doc-header` and `doc-section`.
+
+**`doc-header`**: class used for the header of the documentation page. It currently centers the header and adds 50px of space below the header.
+
+**`doc-section`**: class used for each individual section of documentation. This class should be used for all future sections as well to maintain styling. It currently adds 20px of space below the element.
+
+##### HTML
+
+To edit HTML, see the __Editing Elements__ section above. This section will detail any possibly confusing sections of design.
+
+Each Paragraph section can be duplicated and formatting will be preserved. Just ensure the classes `doc-section col-6` are the same in each new section. `col-6` is a bootstrap class that uses half the page (6/12 units of the page to be exact). If you would like to use a different proportion of the page, you can replace the number `6` with another number out of 12 to have the unit take up that proportion of space. Make sure any group of elements have column numbers adding up to 12 or else formatting will be wrong. if you would like to have one element on a line but have it take up less than 12 units of space, add a blank element and have  it cover the remaining columns.
 
 #### About Page
+
+**Purpose**: The purpose of the about page is to provide users with non-tutorial information about the project such as funding sources, lab information, news stories, or related papers/conference presentations.
 
 ## Wagtail CMS Default Theme
 
