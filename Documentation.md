@@ -16,6 +16,8 @@ Included in the documentation folder is
 - User Manual
     - `user-manual.md`
 
+The `airavata-docs` folder contains documentation for the Airavata Portal specifically.
+
 # Wagtail CMS Documentation
 
 Documentation for how to use Wagtail as a developer and how to edit the current website
