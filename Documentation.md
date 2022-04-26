@@ -26,14 +26,14 @@ Documentation for how to use Wagtail as a developer and how to edit the current 
 
 In order to access Wagtail, log in to the Django Airavata portal and navigate back to the homepage using the logo in the top left corner of your screen.
 Once you are on the homepage, you should see the Wagtail logo (a wagtail bird) in the bottom righthand corner.
-Click on that logo and click *Go to Wagtail admin* to load the CMS.
+Click on that logo and click **Go to Wagtail admin** to load the CMS.
 
-The page that pops up will show your most recent edits (if any) and you can navigate directly to those by clicking *Edit* under any of them.
+The page that pops up will show your most recent edits (if any) and you can navigate directly to those by clicking **Edit** under any of them.
 Also on that welcome page is a detailing of all the elements on the webpage including the number of pages, images, and documents.
 
-To navigate to the pages, click the link that says *Pages* with a number above it.
+To navigate to the pages, click the link that says **Pages** with a number above it.
 This will bring you to a page listing all the child pages of "Home."
-To add another page, click *+ ADD CHILD PAGE* below "Home."
+To add another page, click **+ ADD CHILD PAGE** below "Home."
 To edit a current page, click on either the name of the page or the edit button below.
 
 ### Editing Elements
