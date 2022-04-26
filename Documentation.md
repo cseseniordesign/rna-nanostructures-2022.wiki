@@ -18,11 +18,9 @@ Included in the documentation folder is
 
 # Wagtail CMS Documentation
 
-## Wagtail Developer Documentation
-
 Documentation for how to use Wagtail as a developer and how to edit the current website
 
-### General Usage
+## General Usage
 
 In order to access Wagtail, log in to the Django Airavata portal and navigate back to the homepage using the logo in the top left corner of your screen.
 Once you are on the homepage, you should see the Wagtail logo (a wagtail bird) in the bottom righthand corner.
@@ -36,7 +34,7 @@ This will bring you to a page listing all the child pages of "Home."
 To add another page, click *+ ADD CHILD PAGE* below "Home."
 To edit a current page, click on either the name of the page or the edit button below.
 
-#### Editing Elements
+### Editing Elements
 
 When you are editing a page, you have a few options for structuring the webpage.
 
@@ -48,6 +46,8 @@ I can't tell the difference between the two, but I would choose full width conta
 This container can have a background image but the styling is difficult to manage, so be prepared if you want one.
 
 For row content, you have the following choices
+
+#### Element Choices
 
 ---
 
@@ -136,7 +136,7 @@ Enter a specific and unique name for the class and you should be able to apply c
 Wagtail uses Bootstrap, so you can also use Bootstrap classes for my customization. Each element is in a row, so you can use Bootstrap Column classes for organization.
 
 
-#### Editing CSS
+### Editing CSS
 
 To edit the custom CSS of the webpage, click the hamburger menu and navigate to *Snippets*.
 Next, click on *Custom CSS* and then click on the link *Custom Css* that pops up.
@@ -149,9 +149,9 @@ _Note_, when you save the CSS, it will automatically apply to the whole website.
 There are no drafts, so be careful.
 If you are applying a risky change, be sure to save the previous code.
 
-### Current Website
+## Current Website
 
-#### Home Page
+### Home Page
 
 **Purpose**: The purpose of the home page is to quickly introduce new users to 
 * The purpose of the RNAMake Toolkit
@@ -159,11 +159,11 @@ If you are applying a risky change, be sure to save the previous code.
 * The overall aesthetic of the program
 It needs to be eye-catching, but not overwhelming
 
-##### CSS
+#### CSS
 
 To Edit CSS, see the __Edit CSS__ section above. The CSS for the documentation page is under the CSS Comment `--- Home Page ---` and contains the following classes currently: `home-heading`, `home-heading-text`, `home-heading-img`, `page-preview-wrapper`, `top-margin-big`, `home-heading-container`, `preview-col`
 
-##### HTML
+#### HTML
 
 To edit HTML, see the __Editing Elements__ section above. This section will detail any possibly confusing sections of design.
 
@@ -181,27 +181,27 @@ or it will also contain a new opening tag which will be closed in a subsequent b
 <div class="classes">
 ```
 
-#### Contacts Page
+### Contacts Page
 
 **Purpose**: The purpose of the contacts page is to introduce the maintainers of the project as well as the developers. It needs to provide the users with points of contact in case something goes wrong or in case they want more information.
 
-##### CSS
+#### CSS
 
 To Edit CSS, see the __Edit CSS__ section above. The CSS for the documentation page is under the CSS Comment `--- Home Page ---` and contains the following classes currently: `contact-header`, `contact-heading-block`, `contact-container`, `contact-card-caption`, `caption-container`, `team-contact-container`, `team-contact-img`
 
 The purposes of these classes is commented directly in the CSS.
 
-##### HTML
+#### HTML
 
 To edit HTML, see the __Editing Elements__ section above. This section will detail any possibly confusing sections of design.
 
 The Contacts page utilizes some custom HTML blocks as containers. For more information, see the __Home page__ section.
 
-#### Documentation Page
+### Documentation Page
 
 **Purpose**: The purpose of the documentation page is to provide users with any open-source information regarding the project. This could be repositories, access to the console app, or information on how to use the application.
 
-##### CSS
+#### CSS
 
 To Edit CSS, see the __Edit CSS__ section above. The CSS for the documentation page is under the CSS Comment `--- Documentation Page ---` and contains two classes currently: `doc-header` and `doc-section`.
 
@@ -209,13 +209,13 @@ To Edit CSS, see the __Edit CSS__ section above. The CSS for the documentation p
 
 **`doc-section`**: class used for each individual section of documentation. This class should be used for all future sections as well to maintain styling. It currently adds 20px of space below the element.
 
-##### HTML
+#### HTML
 
 To edit HTML, see the __Editing Elements__ section above. This section will detail any possibly confusing sections of design.
 
 Each Paragraph section can be duplicated and formatting will be preserved. Just ensure the classes `doc-section col-6` are the same in each new section. `col-6` is a bootstrap class that uses half the page (6/12 units of the page to be exact). If you would like to use a different proportion of the page, you can replace the number `6` with another number out of 12 to have the unit take up that proportion of space. Make sure any group of elements have column numbers adding up to 12 or else formatting will be wrong. if you would like to have one element on a line but have it take up less than 12 units of space, add a blank element and have  it cover the remaining columns.
 
-#### About Page
+### About Page
 
 **Purpose**: The purpose of the about page is to provide users with non-tutorial information about the project such as funding sources, lab information, news stories, or related papers/conference presentations.
 
@@ -223,11 +223,9 @@ Each Paragraph section can be duplicated and formatting will be preserved. Just 
 
 [cms_default_theme.pdf](https://github.com/cseseniordesign/rna-nanostructures/files/8565704/cms_default_theme.pdf)
 
-# Process & Requirements
+# Requirements
 
-## Requirements
-
-#### User Interface Requirements
+## User Interface Requirements
 
 1.  The User-Interface (UI) shall be implemented using the Airavata Django Portal, a web interface to the Apache Airavata API.
 2.  The UI shall provide a landing page.
@@ -274,7 +272,7 @@ Each Paragraph section can be duplicated and formatting will be preserved. Just 
             16. View recent notifications
             17. Email Settings
 
-#### RNA Scaffolding Application Requirements
+## RNA Scaffolding Application Requirements
 
 1.  The application shall be integrated into the UI.
     1.  The application shall be implemented using Python3.
@@ -301,7 +299,7 @@ Each Paragraph section can be duplicated and formatting will be preserved. Just 
     1.  The CSV file shall be displayed in the form of a table.
         1.  The table shall be embedded within the application.
 
-#### Airavata Extension Requirements
+## Airavata Extension Requirements
 
 1.  The Airavata API shall be extended to support job scheduling through HTCondor.
 2.  The Airavata API shall be extended to  enable users to submit jobs on the Open Science Grid.
@@ -309,7 +307,7 @@ Each Paragraph section can be duplicated and formatting will be preserved. Just 
 4.  The Airavata API shall be extended to include an HTCondor command map.
 
 
-#### Django Extension Requirements
+## Django Extension Requirements
 
 1.  Be able to send an email to the User.
     1.  The email shall be sent to the email address associated with their account.
@@ -327,7 +325,7 @@ Each Paragraph section can be duplicated and formatting will be preserved. Just 
             4.  Error messages
 2.  The Django Extension shall integrate the API extensions provided by the Airavata Extension as discussed within the Airavata Extension Requirements.
 
-## Process Documentation
+# Process Documentation
 
 The process documentation will include (release by release)
 
@@ -489,18 +487,15 @@ TBD
 
 #### Roadblocks
 
-
-# Code Reference
-
-## React Reference
+# React Reference
 
 This documentation will overview the files and the functions contained within. It will also give instructions on how to code certain functionalities.
 
-### Main Files
+## Main Files
 
 Files contained just within `/src`
 
-#### App.js, App.css
+### App.js, App.css
 
 `App.js` is the main static page for the React App. It holds the navigation which loads certain pages into the main display. It also defines the Effect.
 
@@ -521,7 +516,7 @@ The router works, generically, like follows
 
 Where `page-name` is the name of the page you would like to route to when clicking on the respective navigation component and `PageComponentName` is the name of the JSX file where the page component is defined. The Navigation component must be updated when the routing is updated. The page must also be added to `index.js`.
 
-#### index.js, index.css
+### index.js, index.css
 
 The index page is where the app is loaded. Here you can see that the app is rendered in strict mode. This allows potential problems to be highlight and does not render any visible UI. It instead activates checks and warnings. See more in the (documentation)[https://reactjs.org/docs/strict-mode.html]
 
@@ -537,11 +532,11 @@ Where `PageComponentName` denotes the name of the JSX file.
 
 The CSS file currently contains nothing.
 
-#### airavata-api.js
+### airavata-api.js
 
 The Airavata API (beautified in `documentation/beautified-airavata-api.js`) controls the effects of the App. 
 
-#### reportWebVitals.js
+### reportWebVitals.js
 
 This script allows us to test performance.
 
@@ -551,7 +546,7 @@ This script allows us to test performance.
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 ```
 
-#### setupTests.js
+### setupTests.js
 
 ```js
 // jest-dom adds custom jest matchers for asserting on DOM nodes.
@@ -560,15 +555,15 @@ This script allows us to test performance.
 // learn more: https://github.com/testing-library/jest-dom
 ```
 
-### Pages
+## Pages
 
 React pages are all JSX pages which look similar to HTML but have the full power of javascript (with exceptions related to page updates within React). Props are accessed through the notation `{element}`.
 
-#### FileUpload.jsx
+### FileUpload.jsx
 
 This page creates a File Uploads table as the name predicts. 
 
-##### `SearchTable()`
+#### `SearchTable()`
 
 The function `SearchTable` returns a searchable table component. Included are the functions `createData`,`fitsSearch` described below. It also contains the variables `search`, `rows`, and `handleSearch`.
 
@@ -606,23 +601,23 @@ And the table rows are automatically filtered by how they match the search via
 ))}
 ```
 
-###### `createData(filename, user, uploadTime)`
+##### `createData(filename, user, uploadTime)`
 
 This function returns a structure containing the parameters to create a row in the table
 
-###### `fitsSearch(val)`
+##### `fitsSearch(val)`
 
 This function returns a boolean denoting whether or not a given value contains the search criteria
 
-###### `search`
+##### `search`
 
 This string variable contains the search criteria
 
-###### `rows `
+##### `rows `
 
 This list variable contains the rows, created by `createData` for the search table.
 
-###### `handleSearch`
+##### `handleSearch`
 
 This event handler updates the search variable as the search criteria changes.
 
@@ -630,13 +625,13 @@ This event handler updates the search variable as the search criteria changes.
 
 The `FileUpload` function returns the search table in addition to the full page formatting
 
-#### JobName.jsx
+### JobName.jsx
 
 This page returns a React Fragment containing information for a given job. It contains the following fields: name, description, design count, scaffold count, and the time limit in minutes. 
 
 It uses multiple Material components
 
-##### Typography
+#### Typography
 
 Demos:
 - [Breadcrumbs](https://mui.com/components/breadcrumbs/)
@@ -648,7 +643,7 @@ API:
 
 (from API documentation)
 
-##### TextField
+#### TextField
 
 The `TextField` is a convenience wrapper for the most common cases (80%).
 It cannot be all things to all people, otherwise the API would grow out of control.
@@ -696,7 +691,7 @@ API:
 (from API documentation)
 
 
-##### Grid
+#### Grid
 
 Demos:
 
@@ -708,36 +703,36 @@ API:
 
 (from API documentation)
 
-#### New Experiment.jsx
+### New Experiment.jsx
 
 
-#### Past Experiments.jsx
+### Past Experiments.jsx
 
 
-#### PDBSettings.jsx
+### PDBSettings.jsx
 
 
-#### Review.jsx
+### Review.jsx
 
 
-#### Workspace.jsx, Workspace.css
+### Workspace.jsx, Workspace.css
 
 
-### Components
+## Components
 
-#### BasicMenu.jsx
-
-
-#### Button.jsx, Button.css
+### BasicMenu.jsx
 
 
-#### FileExplorer.jsx
+### Button.jsx, Button.css
 
 
-#### InputSlider.jsx
+### FileExplorer.jsx
 
 
-#### Navigation.jsx
+### InputSlider.jsx
 
 
-#### ProjectMenu.jsx
+### Navigation.jsx
+
+
+### ProjectMenu.jsx
