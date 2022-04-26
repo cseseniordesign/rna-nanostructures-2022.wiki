@@ -181,7 +181,6 @@ or it will also contain a new opening tag which will be closed in a subsequent b
 <div class="classes">
 ```
 
-
 #### Contacts Page
 
 **Purpose**: The purpose of the contacts page is to introduce the maintainers of the project as well as the developers. It needs to provide the users with points of contact in case something goes wrong or in case they want more information.
@@ -394,61 +393,27 @@ The process documentation will include (release by release)
 
 #### Tasks Completed
 
-1. Agreed on Project Vision: *To create a working web portal that is aesthetically pleasing and easy to use that contains a login page, ga uided RNA structure creation with options, a RNA structure creation summary, and a molecular viewer that shows a 3D rendering of the structure*
+1. Agreed on Project Vision: *To create a working web portal that is aesthetically pleasing and easy to use that contains a login page, guided RNA structure creation with options, an RNA structure creation summary, and a molecular viewer that shows a 3D rendering of the structure*
 2. Adjusted Project Direction from continuous communication with sponsors and Indiana
 3. Created and refined Architecture Diagram
-4. Indiana provided development gateway
+4. Indiana provided a development gateway
     1. Front-facing page
     2. Functional login
     3. Landing page
-5. Used Cookiecutter and webpack to create a custom UI plugin for the django portal which contains our React UI
+5. Used Cookiecutter and webpack to create a custom UI plugin for the Django portal which contains our React UI
 6. Minor Changes to UI
 5. Revamped Project Roadmap:
 
-##### Previous Roadmap
-
-**Release 3: Finishing backend Login, refine frontend**
-- React front end attached to django backend.
-- Research SSO login and implement in backend
-- Create Landing page, placeholder login, and workspace page
-
-**Release 4: Working login**
-- Users will be able to login using an SSO
-- Anonymous usage of the application is possible
-
-**Release 5: Job submission and results**
-- Job Submission page is created and functional
-- Users can choose which settings to apply to the job submission
-- Job submission results can be viewed.
-
-**Release 6: Bug Fixes, Final touches for presentation**
-- Bug fixes
-- Final touches
-
-**Parking lot**
-- RNA molecule viewer
-- Account Setting Functionality
-
-##### New Roadmap 
-
 **Release 3: Django Development and Frontend Connection**
-- Demo integration of Team's React frontend with Django middleware via Cookiecutter
-- Application running on Anvil for Sponsors to interact with
-- Architecture Diagram (before and after)
-- Continue Frontend Refinement
+Integrate Team's React frontend (alongside refinements) with Django middleware via Cookiecutter, get the application running on Anvil for Sponsors to interact with, and provide an Architecture Diagram (before and after)
 
 **Release 4: Working Frontend and Minimum Viable Product** 
-- Users will be able to login using an SSO
-- Functional application with job submission and results
-- User can apply certain settings to jobs
+Provide SSO login, make application function with job submission and results, and allow custom settings
 
 **Release 5: Frontend Refinement and backend bug fixes**
-- Creating more user friendly UI
-- Polished Login
+Create a more user-friendly UI and polish the login
 
 **Release 6: Bug Fixes, Final touches for presentation**
-- Bug fixes
-- Final touches
 
 **Parking Lot**
 - RNA molecule viewer
@@ -495,11 +460,11 @@ The process documentation will include (release by release)
 #### Risks & Roadblocks
 
 1. HTCondor and Jetstream access
-    1. Wait was due to external support delay and team has access now
+    1. Wait was due to external support delay and the team has access now
 2. Team was sick
 3. Slowdown with ReactJS/Django integration
 
-### Release 5
+### Release 5: Frontend Refinement and Backend Bug Fixes
 
 TBD
 
@@ -512,7 +477,7 @@ TBD
 #### Roadblocks
 
 
-### Release 6
+### Release 6: Bug Fixes & Final touches
 
 TBD
 
