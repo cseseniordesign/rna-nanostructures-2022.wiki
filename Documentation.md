@@ -489,7 +489,16 @@ TBD
 
 # React Reference
 
-This documentation will overview the files and the functions contained within. It will also give instructions on how to code certain functionalities.
+This documentation will overview the files and the functions contained within. It will also give instructions on how to code certain functionalities. For questions regarding the backend, see the 2020-2021 documentation or contact previous teams.
+
+## Resources
+
+The following is a list of resources used to develop the React frontend
+
+* [Stack Overflow](https://stackoverflow.com/)
+* [React Documentation](https://reactjs.org/docs/getting-started.html)
+* [Material UI Documentation](https://mui.com/material-ui/)
+* [Material UI API Documentation](https://mui.com/material-ui/api/)
 
 ## Main Files
 
