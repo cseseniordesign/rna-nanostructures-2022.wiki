@@ -6,10 +6,8 @@ Included in the documentation folder is
 - Selected Documentation from the Previous Team 
     - `/2020-21-docs`
 - Wagtail CMS Documentation
-    - `tutorials/wagtail-dev.md`
-    - `tutorials/wagtail-user.md`
+    - `tutorials/wagtail.md`
     - `tutorials/cms_default_theme.pdf`
-    - `reference/wagtail_code.md`
 - Process & Requirements Documentation
     - `process/process.md`
     - `process/requirements.md`
@@ -155,11 +153,50 @@ If you are applying a risky change, be sure to save the previous code.
 
 #### Home Page
 
+**Purpose**: The purpose of the home page is to quickly introduce new users to 
+* The purpose of the RNAMake Toolkit
+* Links to pages describing relevant information in more detail
+* The overall aesthetic of the program
+It needs to be eye-catching, but not overwhelming
+
+##### CSS
+
+To Edit CSS, see the __Edit CSS__ section above. The CSS for the documentation page is under the CSS Comment `--- Home Page ---` and contains the following classes currently: `home-heading`, `home-heading-text`, `home-heading-img`, `page-preview-wrapper`, `top-margin-big`, `home-heading-container`, `preview-col`
+
+##### HTML
+
+To edit HTML, see the __Editing Elements__ section above. This section will detail any possibly confusing sections of design.
+
+The Home page utilizes some custom HTML blocks in order to maintain positioning and flexibility. These are used to add surrounding `div`s (containers) to elements. There will be pairs of blocks surrounding the elements with the first containing one or more divs like follows:
+```HTML
+<div class="classes">
+```
+and the second will have the exact same number of closing tags as follows
+```HTML
+</div>
+```
+or it will also contain a new opening tag which will be closed in a subsequent blocl
+```HTML
+</div>
+<div class="classes">
+```
 
 
 #### Contacts Page
 
+**Purpose**: The purpose of the contacts page is to introduce the maintainers of the project as well as the developers. It needs to provide the users with points of contact in case something goes wrong or in case they want more information.
 
+##### CSS
+
+To Edit CSS, see the __Edit CSS__ section above. The CSS for the documentation page is under the CSS Comment `--- Home Page ---` and contains the following classes currently: `contact-header`, `contact-heading-block`, `contact-container`, `contact-card-caption`, `caption-container`, `team-contact-container`, `team-contact-img`
+
+The purposes of these classes is commented directly in the CSS.
+
+##### HTML
+
+To edit HTML, see the __Editing Elements__ section above. This section will detail any possibly confusing sections of design.
+
+The Contacts page utilizes some custom HTML blocks as containers. For more information, see the __Home page__ section.
 
 #### Documentation Page
 
