@@ -635,7 +635,7 @@ API:
 The `TextField` is a convenience wrapper for the most common cases (80%).
 It cannot be all things to all people, otherwise the API would grow out of control.
 
-####### Advanced Configuration
+**Advanced Configuration**
 
 It's important to understand that the text field is a simple abstraction
 on top of the following components:
