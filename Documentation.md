@@ -499,6 +499,7 @@ The following is a list of resources used to develop the React frontend
 * [React Documentation](https://reactjs.org/docs/getting-started.html)
 * [Material UI Documentation](https://mui.com/material-ui/)
 * [Material UI API Documentation](https://mui.com/material-ui/api/)
+* [React Tutorials](https://reactjs.org/tutorial/tutorial.html)
 
 ## Main Files
 
