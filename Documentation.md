@@ -18,6 +18,17 @@ Included in the documentation folder is
 
 The `airavata-docs` folder contains documentation for the Airavata Portal specifically.
 
+### Contacts for Indiana
+
+**General Communication**: Eroma Abeysinghe \<<eabeysin@iu.edu>\>
+
+**Development**: Marcus Aaron Christie \<<machrist@iu.edu>\>
+
+**Backend**: Dimuthu Upeksha Wannipurage \<<dwannipu@iu.ed>\>
+
+Dinuka S De Silva \<<dinsdesi@iu.edu>\>
+
+
 # Wagtail CMS Documentation
 
 Documentation for how to use Wagtail as a developer and how to edit the current website
