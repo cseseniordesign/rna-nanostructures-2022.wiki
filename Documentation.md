@@ -28,6 +28,338 @@ The `airavata-docs` folder contains documentation for the Airavata Portal specif
 
 Dinuka S De Silva \<<dinsdesi@iu.edu>\>
 
+# Requirements
+
+## User Interface Requirements
+
+1.  The User-Interface (UI) shall be implemented using the Airavata Django Portal, a web interface to the Apache Airavata API.
+2.  The UI shall provide a landing page.
+    1.  The landing page shall provide high-level information about the RNA Nanostructures Science Gateway project.
+    2.  The landing page shall provide a button to enable Users to log in to the system.
+        1.  The log-in page shall enable Users to log in using their institution credentials or a registered account.
+        2.  The log-in page shall be implemented using CILogon
+        3.  CILogon shall be used to require a User to have a registered account.
+        4.  CILogon shall be used to verify the validity of a User's credentials.
+            1.  CILogon shall reject admission into the application provided invalid credentials.
+            2.  CILogon shall enable admission into the application provided valid credentials.
+    3.  The landing page shall provide a button to enable Users to register for an account.
+        1.  Users shall be required to register with their first name.
+        2.  Users shall be required to register with their last name.
+        3.  Users shall be required to register with a username.
+        4.  Users shall be required to register with a valid email address.
+        5.  Users shall be required to register with a valid password.
+3.  The User shall be redirected to the available Django Portal upon successful login.
+    1.  Should a User login with a valid Administrator account, the User shall be redirected to a management portal.
+        1.  The management portal shall provide manager privileges.
+            1.  Manager privileges include:
+                1.  Implementing new applications
+                2.  Modifying existing applications
+                3.  Adding additional resources to run applications
+                4.  Managing user accounts
+                5.  Viewing all jobs and their histories
+    2.  Should a User login with a valid User account, the User shall be redirected to a user portal
+        1.  The user portal shall provide Users with the ability to perform the following tasks: 
+            1.  Select an application to run
+            2.  View recently conducted experiments
+            3.  Browse experiments
+            4.  View the current state of experiments
+            5.  Cancel current experiments
+            6.  Create new projects
+            7.  Edit existing projects
+            8.  Upload new files
+            9.  Manage files
+            10. Download files
+            11. Log out from their account
+            12. Create new groups
+            13. Manage existing groups
+            14. Manage group settings
+            15. Upload SSH keys
+            16. View recent notifications
+            17. Email Settings
+
+## RNA Scaffolding Application Requirements
+
+1.  The application shall be integrated into the UI.
+    1.  The application shall be implemented using Python3.
+2.  The application shall require a user to submit a PDB file.
+    1.  The application shall verify the integrity of the PDB file.
+        1.  The application shall verify the integrity the validity of the PDB file according to the following criteria:
+            1.  Filetype ( .pdb)
+            2.  Verify by content (ask Joseph about how he does it).
+            3.  The PDB file shall be composed of the base pairs to build the RNA 3D scaffold from.
+3.  The application shall require a User to enter the starting base pair.
+    1.  The starting base pair shall be provided by the User through a text box.
+4.  The application shall require a User to enter the end base pair.
+    1.  The end base pair shall be provided by the User through a text box.
+5. The application shall require a User to enter the number of designs.
+    1.  The number of designs shall be provided by the User through a text box.
+6. The application shall process the User-provided PDB file using the Design RNA Scaffold application available through RNA Make.
+7. The application shall return the a PDB file provided by the Design RNA Scaffold application.
+    1.  The returned PDB file shall be downloadable by the User.
+    2.  The PDB shall be rendered using JSMol.
+        1.  The rendering shall be embedded within the application.
+        2.  The rendering shall be viewable in "cartoon" mode.
+        3.  The new scaffold built from RNAMake will be highlighted.
+8. The application shall return a CSV file provided by the Design RNA Scaffold Application.
+    1.  The CSV file shall be displayed in the form of a table.
+        1.  The table shall be embedded within the application.
+
+## Airavata Extension Requirements
+
+1.  The Airavata API shall be extended to support job scheduling through HTCondor.
+2.  The Airavata API shall be extended to  enable users to submit jobs on the Open Science Grid.
+3.  The Airavata API shall be extended to incorporate a Groovy template for HTCondor.
+4.  The Airavata API shall be extended to include an HTCondor command map.
+
+
+## Django Extension Requirements
+
+1.  Be able to send an email to the User.
+    1.  The email shall be sent to the email address associated with their account.
+    2.  The Django Extension shall be able to send Job Completion emails.
+        1.  Job Completion emails shall include the following information:
+            1.  Job title
+            2.  Associated application
+            3.  Time of competition
+            4.  Job run time
+    3.  The Django Extension shall be able to send Error emails.
+        1.  Error emails shall include the following information:
+            1.  Job title
+            2.  Associated application
+            3.  Time of error
+            4.  Error messages
+2.  The Django Extension shall integrate the API extensions provided by the Airavata Extension as discussed within the Airavata Extension Requirements.
+
+# Process Documentation
+
+The process documentation will include (release by release)
+
+- Plans for development
+- Completed action items
+- Changing requirements
+
+## Overall Development plan
+
+### Release 1
+
+#### Tasks Completed
+
+1. Development environments are setup
+2. Basic wireframes are completed
+3. User stories are added to Zenhub
+
+### Release 2: React frontend skeleton live demo
+
+#### Overview
+
+1. Figma Mockup of Website
+2. Demoable ReactJS Implementation of Mockup
+
+#### Tasks Completed
+
+1. Figma Mockup-Development
+2. Team HCC Accounts Created and Verified
+3. Researched Javascript and ReactJS
+4. React Project Pages Created and Implemented
+    1. Landing Page
+    2. Workspace
+    3. Job Submission
+    4. Past Experiments
+    5. About, Contact
+    6. Documentation
+    7. Groups
+    8. File Upload
+
+#### Risks & Roadblocks
+
+1. Development may be delayed due to time needed to move Airavata Django Portal to ReactJS from previous team’s code base
+    1. Team will invest time in researching code base to resolve any issues now instead of later
+2. Ran into issues with code base
+    1. Met and agreed on a standard format for file structure
+3. Running out of time for this release
+    1. Learning process for team
+    2. Team members volunteered outside of team time to complete this release
+4. Backloaded Sprints
+
+### Release 3
+
+#### Overview
+
+1. React Front End is attached to Django Backend
+    1. No Functionality
+    2. Switch from VueJS to ReactJS
+    3. Fine Tune Front End
+2. Job Submission and Job Submission Results
+    1. Job Submission page is created and functional
+    2. User can choose which settings to apply to the job
+    3. Job Submission Results can be viewed
+
+#### Tasks Completed
+
+1. Agreed on Project Vision: *To create a working web portal that is aesthetically pleasing and easy to use that contains a login page, guided RNA structure creation with options, an RNA structure creation summary, and a molecular viewer that shows a 3D rendering of the structure*
+2. Adjusted Project Direction from continuous communication with sponsors and Indiana
+3. Created and refined Architecture Diagram
+4. Indiana provided a development gateway
+    1. Front-facing page
+    2. Functional login
+    3. Landing page
+5. Used Cookiecutter and webpack to create a custom UI plugin for the Django portal which contains our React UI
+6. Minor Changes to UI
+5. Revamped Project Roadmap:
+
+> **Release 3: Django Development and Frontend Connection**
+> 
+> Integrate Team's React frontend (alongside refinements) with Django middleware via Cookiecutter, get the application running on Anvil for Sponsors to interact with, and provide an Architecture Diagram (before and after)
+> 
+> **Release 4: Working Frontend and Minimum Viable Product** 
+> 
+> Provide SSO login, make application function with job submission and results, and allow custom settings
+> 
+> **Release 5: Frontend Refinement and backend bug fixes**
+> 
+> Create a more user-friendly UI and polish the login
+> 
+> **Release 6: Bug Fixes, Final touches for presentation**
+
+**Parking Lot**
+- RNA molecule viewer
+- Account Setting Functionality
+
+#### Roadblocks
+
+1. Unable to add any new compute resources because only Scigap admins can access the pgadmin portal
+2. Indiana is on holiday, so we cannot install the Cookiecutter plugin which contains the React UI on their servers
+    1. There is no convenient way to share our progress with sponsors
+3. All changes seen are made on local development environments
+    1. Public Website located at: https://dev.rnamake.scigap.org/
+4. Once the team and Indiana is back from Holiday, work can resume on setting up the authorization
+
+### Release 4: Minimum Viable Product
+
+#### Overview
+1. Minimum functionality for sponsors to use
+2. Functional Job Submission
+    1. Jobs can be submitted
+    2. Status can be viewed
+    3. Job Submission Results are available
+3. User Settings for Jobs
+    1. Remove user options for compute resources
+    2. Base Pairs depending on Job Submission
+
+#### Tasks Completed
+1. Gateway front end changes in wagtail
+    1. Contact and Home Page
+    2. RNAMake Icon
+2. Created simple tests for software components
+3. Got integration and access to Jetstream and HTCondor
+4. File and data persistence for job submissions
+5. Submitting jobs and seeing job status
+6. Pull data in recent experiments
+7. Webhook for deployment
+    1. Deploy without waiting for Indiana
+
+#### Tasks Not Completed
+
+1. Job Submission Results are available
+2. Base Pairs depending on Job Submission
+
+#### Risks & Roadblocks
+
+1. HTCondor and Jetstream access
+    1. Wait was due to external support delay and the team has access now
+2. Team was sick
+3. Slowdown with ReactJS/Django integration
+
+### Release 5: Frontend Refinement and Backend Bug Fixes
+
+#### Overview
+
+1. Implementing job submission features
+2. Documentation
+
+#### Tasks Completed
+
+1. Job Submission
+    1. Return pdb files from job submission
+    2. Past experiments
+    3. Recent experiments
+    4. Information/Tutorial on job submission
+    5. Default to TTR
+    6. Remove confusing/unnecessary options for job submission
+2. Documentation
+3. Frontend improvements
+    1. Refactored the “Recent Experiments” column
+    2. Also changed Icon from DNA to RNA
+    3. Fixed issues with ReactJS plugin not scaling correctly
+    4. Removed left sidebar
+    5. Refactored job summary page to be more user friendly
+    6. FAQ and Info Page
+        1. Added Link to FAQ on job submission page
+    7. Updated Contacts Page
+4. Implemented different job presets
+    1. Can select from TTR and TTR MC
+5. Fixed issues with ReactJS app routing and default page
+6. Fixed issue with ReactJS plugin breaking on reload
+7. Fixed “RNAMake” routing to the wrong page
+8. Dynamic switching for API requests when on different environments (online portal, localhost, 127.0.01)
+9. Fixed Travis CI
+10. Job time and memory limits increased
+11. Configure HTCondor to flock to Glidei
+
+#### Roadblocks
+
+1. Not enough time at the end to add indicator for when a file is uploaded.
+2. Ran out of time to implement the search/filter functionality for this release
+3. Spring break moved around our sprint schedule, but we were able to adapt and make our schedule fit
+
+### Release 6: Bug Fixes & Final touches
+
+#### Overview
+
+1. Prepare for handoff
+2. Fix any remaining bugs
+3. Error handling
+4. Compile and organize documentation
+5. Complete FAQ and Documentation pages
+6. Make small improvements to the UI
+
+#### Tasks Completed
+
+1. Talked with Indiana about hanging jobs
+    1. Allocation was the issue, not the software
+2. Bug Fixes
+3. Transition Document
+4. Frontend refinements
+    1. Job Status
+    2. Job Summary page refactor
+    3. FAQ page fleshed out
+5. Page responsiveness enhanced
+6. Added file upload indicator
+
+#### Roadblocks
+
+## Outstanding Requirements & Bugs
+
+### Job Submission
+
+* Input error indicator for users
+* Cloud upload (see FileUpload.jsx Page)
+
+### Past Experiments Page
+
+* Refactor to be more aesthetically pleasing
+* Add search functionality
+
+### Job Summary
+
+* Default Scores Table
+
+### Misc.
+
+* Molecule Viewer
+* User Account Settings
+
+The remaining tasks can be seen in ZenHub
 
 # Wagtail CMS Documentation
 
@@ -249,270 +581,6 @@ Each Paragraph section can be duplicated and formatting will be preserved. Just 
 ## Wagtail CMS Default Theme
 
 [cms_default_theme.pdf](https://github.com/cseseniordesign/rna-nanostructures/files/8565704/cms_default_theme.pdf)
-
-# Requirements
-
-## User Interface Requirements
-
-1.  The User-Interface (UI) shall be implemented using the Airavata Django Portal, a web interface to the Apache Airavata API.
-2.  The UI shall provide a landing page.
-    1.  The landing page shall provide high-level information about the RNA Nanostructures Science Gateway project.
-    2.  The landing page shall provide a button to enable Users to log in to the system.
-        1.  The log-in page shall enable Users to log in using their institution credentials or a registered account.
-        2.  The log-in page shall be implemented using CILogon
-        3.  CILogon shall be used to require a User to have a registered account.
-        4.  CILogon shall be used to verify the validity of a User's credentials.
-            1.  CILogon shall reject admission into the application provided invalid credentials.
-            2.  CILogon shall enable admission into the application provided valid credentials.
-    3.  The landing page shall provide a button to enable Users to register for an account.
-        1.  Users shall be required to register with their first name.
-        2.  Users shall be required to register with their last name.
-        3.  Users shall be required to register with a username.
-        4.  Users shall be required to register with a valid email address.
-        5.  Users shall be required to register with a valid password.
-3.  The User shall be redirected to the available Django Portal upon successful login.
-    1.  Should a User login with a valid Administrator account, the User shall be redirected to a management portal.
-        1.  The management portal shall provide manager privileges.
-            1.  Manager privileges include:
-                1.  Implementing new applications
-                2.  Modifying existing applications
-                3.  Adding additional resources to run applications
-                4.  Managing user accounts
-                5.  Viewing all jobs and their histories
-    2.  Should a User login with a valid User account, the User shall be redirected to a user portal
-        1.  The user portal shall provide Users with the ability to perform the following tasks: 
-            1.  Select an application to run
-            2.  View recently conducted experiments
-            3.  Browse experiments
-            4.  View the current state of experiments
-            5.  Cancel current experiments
-            6.  Create new projects
-            7.  Edit existing projects
-            8.  Upload new files
-            9.  Manage files
-            10. Download files
-            11. Log out from their account
-            12. Create new groups
-            13. Manage existing groups
-            14. Manage group settings
-            15. Upload SSH keys
-            16. View recent notifications
-            17. Email Settings
-
-## RNA Scaffolding Application Requirements
-
-1.  The application shall be integrated into the UI.
-    1.  The application shall be implemented using Python3.
-2.  The application shall require a user to submit a PDB file.
-    1.  The application shall verify the integrity of the PDB file.
-        1.  The application shall verify the integrity the validity of the PDB file according to the following criteria:
-            1.  Filetype ( .pdb)
-            2.  Verify by content (ask Joseph about how he does it).
-            3.  The PDB file shall be composed of the base pairs to build the RNA 3D scaffold from.
-3.  The application shall require a User to enter the starting base pair.
-    1.  The starting base pair shall be provided by the User through a text box.
-4.  The application shall require a User to enter the end base pair.
-    1.  The end base pair shall be provided by the User through a text box.
-5. The application shall require a User to enter the number of designs.
-    1.  The number of designs shall be provided by the User through a text box.
-6. The application shall process the User-provided PDB file using the Design RNA Scaffold application available through RNA Make.
-7. The application shall return the a PDB file provided by the Design RNA Scaffold application.
-    1.  The returned PDB file shall be downloadable by the User.
-    2.  The PDB shall be rendered using JSMol.
-        1.  The rendering shall be embedded within the application.
-        2.  The rendering shall be viewable in "cartoon" mode.
-        3.  The new scaffold built from RNAMake will be highlighted.
-8. The application shall return a CSV file provided by the Design RNA Scaffold Application.
-    1.  The CSV file shall be displayed in the form of a table.
-        1.  The table shall be embedded within the application.
-
-## Airavata Extension Requirements
-
-1.  The Airavata API shall be extended to support job scheduling through HTCondor.
-2.  The Airavata API shall be extended to  enable users to submit jobs on the Open Science Grid.
-3.  The Airavata API shall be extended to incorporate a Groovy template for HTCondor.
-4.  The Airavata API shall be extended to include an HTCondor command map.
-
-
-## Django Extension Requirements
-
-1.  Be able to send an email to the User.
-    1.  The email shall be sent to the email address associated with their account.
-    2.  The Django Extension shall be able to send Job Completion emails.
-        1.  Job Completion emails shall include the following information:
-            1.  Job title
-            2.  Associated application
-            3.  Time of competition
-            4.  Job run time
-    3.  The Django Extension shall be able to send Error emails.
-        1.  Error emails shall include the following information:
-            1.  Job title
-            2.  Associated application
-            3.  Time of error
-            4.  Error messages
-2.  The Django Extension shall integrate the API extensions provided by the Airavata Extension as discussed within the Airavata Extension Requirements.
-
-# Process Documentation
-
-The process documentation will include (release by release)
-
-- Plans for development
-- Completed action items
-- Changing requirements
-
-## Overall Development plan
-
-### Release 1
-
-#### Tasks Completed
-
-1. Development environments are setup
-2. Basic wireframes are completed
-3. User stories are added to Zenhub
-
-### Release 2: React frontend skeleton live demo
-
-#### Overview
-
-1. Figma Mockup of Website
-2. Demoable ReactJS Implementation of Mockup
-
-#### Tasks Completed
-
-1. Figma Mockup-Development
-2. Team HCC Accounts Created and Verified
-3. Researched Javascript and ReactJS
-4. React Project Pages Created and Implemented
-    1. Landing Page
-    2. Workspace
-    3. Job Submission
-    4. Past Experiments
-    5. About, Contact
-    6. Documentation
-    7. Groups
-    8. File Upload
-
-#### Risks & Roadblocks
-
-1. Development may be delayed due to time needed to move Airavata Django Portal to ReactJS from previous team’s code base
-    1. Team will invest time in researching code base to resolve any issues now instead of later
-2. Ran into issues with code base
-    1. Met and agreed on a standard format for file structure
-3. Running out of time for this release
-    1. Learning process for team
-    2. Team members volunteered outside of team time to complete this release
-4. Backloaded Sprints
-
-### Release 3
-
-#### Overview
-
-1. React Front End is attached to Django Backend
-    1. No Functionality
-    2. Switch from VueJS to ReactJS
-    3. Fine Tune Front End
-2. Job Submission and Job Submission Results
-    1. Job Submission page is created and functional
-    2. User can choose which settings to apply to the job
-    3. Job Submission Results can be viewed
-
-#### Tasks Completed
-
-1. Agreed on Project Vision: *To create a working web portal that is aesthetically pleasing and easy to use that contains a login page, guided RNA structure creation with options, an RNA structure creation summary, and a molecular viewer that shows a 3D rendering of the structure*
-2. Adjusted Project Direction from continuous communication with sponsors and Indiana
-3. Created and refined Architecture Diagram
-4. Indiana provided a development gateway
-    1. Front-facing page
-    2. Functional login
-    3. Landing page
-5. Used Cookiecutter and webpack to create a custom UI plugin for the Django portal which contains our React UI
-6. Minor Changes to UI
-5. Revamped Project Roadmap:
-
-**Release 3: Django Development and Frontend Connection**
-Integrate Team's React frontend (alongside refinements) with Django middleware via Cookiecutter, get the application running on Anvil for Sponsors to interact with, and provide an Architecture Diagram (before and after)
-
-**Release 4: Working Frontend and Minimum Viable Product** 
-Provide SSO login, make application function with job submission and results, and allow custom settings
-
-**Release 5: Frontend Refinement and backend bug fixes**
-Create a more user-friendly UI and polish the login
-
-**Release 6: Bug Fixes, Final touches for presentation**
-
-**Parking Lot**
-- RNA molecule viewer
-- Account Setting Functionality
-
-#### Roadblocks
-
-1. Unable to add any new compute resources because only Scigap admins can access the pgadmin portal
-2. Indiana is on holiday, so we cannot install the Cookiecutter plugin which contains the React UI on their servers
-    1. There is no convenient way to share our progress with sponsors
-3. All changes seen are made on local development environments
-    1. Public Website located at: https://dev.rnamake.scigap.org/
-4. Once the team and Indiana is back from Holiday, work can resume on setting up the authorization
-
-### Release 4: Minimum Viable Product
-
-#### Overview
-1. Minimum functionality for sponsors to use
-2. Functional Job Submission
-    1. Jobs can be submitted
-    2. Status can be viewed
-    3. Job Submission Results are available
-3. User Settings for Jobs
-    1. Remove user options for compute resources
-    2. Base Pairs depending on Job Submission
-
-#### Tasks Completed
-1. Gateway front end changes in wagtail
-    1. Contact and Home Page
-    2. RNAMake Icon
-2. Created simple tests for software components
-3. Got integration and access to Jetstream and HTCondor
-4. File and data persistence for job submissions
-5. Submitting jobs and seeing job status
-6. Pull data in recent experiments
-7. Webhook for deployment
-    1. Deploy without waiting for Indiana
-
-#### Tasks Not Completed
-
-1. Job Submission Results are available
-2. Base Pairs depending on Job Submission
-
-#### Risks & Roadblocks
-
-1. HTCondor and Jetstream access
-    1. Wait was due to external support delay and the team has access now
-2. Team was sick
-3. Slowdown with ReactJS/Django integration
-
-### Release 5: Frontend Refinement and Backend Bug Fixes
-
-TBD
-
-#### Overview
-
-
-#### Tasks Completed
-
-
-#### Roadblocks
-
-
-### Release 6: Bug Fixes & Final touches
-
-TBD
-
-#### Overview
-
-
-#### Tasks Completed
-
-
-#### Roadblocks
 
 # React Reference
 
