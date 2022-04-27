@@ -336,8 +336,6 @@ The process documentation will include (release by release)
 5. Page responsiveness enhanced
 6. Added file upload indicator
 
-#### Roadblocks
-
 ## Outstanding Requirements & Bugs
 
 ### Job Submission
